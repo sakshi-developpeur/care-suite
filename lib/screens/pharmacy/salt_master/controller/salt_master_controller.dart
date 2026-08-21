@@ -16,6 +16,8 @@ class SaltMasterController extends GetxController {
   final RxBool isLoading = false.obs;
   final RxBool isSaving = false.obs;
   final RxString searchQuery = ''.obs;
+  final RxBool isEditMode = false.obs;
+  final Rx<SaltMasterData?> selectedSalt = Rx<SaltMasterData?>(null);
 
   @override
   void onInit() {
@@ -71,14 +73,24 @@ class SaltMasterController extends GetxController {
         'saltNameString': saltNameController.text.trim(),
       };
 
+      // Add saltmasterIdLong for update
+      if (isEditMode.value && selectedSalt.value?.saltmasterIdLong != null) {
+        data['saltmasterIdLong'] = selectedSalt.value!.saltmasterIdLong.toString();
+      }
+
       print('Saving salt data: $data');
-      final response = await _saltMasterService.saveSaltMasterData(data);
+      SaltMasterResponse response;
+      if (isEditMode.value) {
+        response = await _saltMasterService.updateSaltMasterData(data);
+      } else {
+        response = await _saltMasterService.saveSaltMasterData(data);
+      }
       print('Save response: ${response.status} - ${response.message}');
       
       if (response.status == 200) {
         Get.snackbar(
           'Success',
-          'Salt is added successfully',
+          isEditMode.value ? 'Salt updated successfully' : 'Salt is added successfully',
           snackPosition: SnackPosition.TOP,
           backgroundColor: Colors.green,
           colorText: Colors.white,
@@ -127,6 +139,22 @@ class SaltMasterController extends GetxController {
   /// Clear form
   void _clearForm() {
     saltNameController.clear();
+    isEditMode.value = false;
+    selectedSalt.value = null;
+  }
+
+  /// Edit salt
+  void editSalt(SaltMasterData salt) {
+    selectedSalt.value = salt;
+    isEditMode.value = true;
+    
+    // Populate form with salt data
+    saltNameController.text = salt.saltNameString ?? '';
+  }
+
+  /// Cancel edit
+  void cancelEdit() {
+    _clearForm();
   }
 
   /// Search functionality

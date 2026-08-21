@@ -31,6 +31,9 @@ class RolePermissions {
       case UserRole.pharmacy:
         return _pharmacyPermissions.contains(feature);
 
+      case UserRole.diagnostics:
+        return _diagnosticsPermissions.contains(feature);
+
       case UserRole.receptionist:
         if (feature == 'patient_registration') {
           Get.toNamed(AppRoutes.getPatient);
@@ -47,7 +50,7 @@ class RolePermissions {
     }
   }
 
-  // Master permissions (almost all access except critical admin functions)
+  // Master permissions (Master Data specific items)
   static const List<String> _masterPermissions = [
     'patients',
     'appointments',
@@ -61,6 +64,20 @@ class RolePermissions {
     'pharmacy',
     'laboratory',
     'dashboard_stats',
+    // Master Data specific permissions
+    'medicine_time',
+    'department_master',
+    'doctor_master',
+    'service_type_master',
+    'service_master',
+    'room_type_master',
+    'room_master',
+    'shift_master',
+    'diagnosis_master',
+    'discount_master',
+    'tax_master',
+    'insurance_master',
+    'ambulance_master',
   ];
 
   // Account permissions
@@ -113,6 +130,22 @@ class RolePermissions {
     'dashboard_stats',
   ];
 
+  // Diagnostics permissions
+  static const List<String> _diagnosticsPermissions = [
+    'test_type_master',
+    'test_category_master',
+    'test_master',
+    'blood_purchase',
+    'lab_material_purchase',
+    'xray_master',
+    'ultrasound_master',
+    'sub_test_master',
+    'test_booking',
+    'blood_sugar_strip_purchase',
+    'material_purchase',
+    'dashboard_stats',
+  ];
+
   // Receptionist permissions
   static const List<String> _receptionistPermissions = [
     'appointments',
@@ -147,6 +180,8 @@ class RolePermissions {
         return _storeDashboardCards;
       case UserRole.pharmacy:
         return _pharmacyDashboardCards;
+      case UserRole.diagnostics:
+        return _diagnosticsDashboardCards;
       case UserRole.receptionist:
         return _receptionistDashboardCards;
       case UserRole.user:
@@ -189,34 +224,13 @@ class RolePermissions {
     ),
   ];
 
-  // Master dashboard cards
+  // Master dashboard cards (4 specific Master Data quick actions)
   static const List<DashboardCard> _masterDashboardCards = [
-    DashboardCard('Patients', Icons.people, AppColor.successColor, 'patients'),
-    DashboardCard(
-      'Appointments',
-      Icons.calendar_today,
-      AppColor.warningColor,
-      'appointments',
-    ),
-    DashboardCard(
-      'Medical Records',
-      Icons.folder_shared,
-      AppColor.mathColor,
-      'medical_records',
-    ),
-    DashboardCard(
-      'Staff Management',
-      Icons.group,
-      AppColor.primaryColor,
-      'staff_management',
-    ),
-    DashboardCard(
-      'Inventory',
-      Icons.inventory,
-      AppColor.infoColor,
-      'inventory',
-    ),
-    DashboardCard('Reports', Icons.analytics, AppColor.errorColor, 'reports'),
+    DashboardCard('Medicine Time', Icons.access_time, AppColor.primaryColor, 'medicine_time'),
+    DashboardCard('Department Master', Icons.business, AppColor.successColor, 'department_master'),
+    DashboardCard('Diagnosis Master', Icons.medical_services, AppColor.warningColor, 'diagnosis_master'),
+    DashboardCard('Discount Master', Icons.money_off, AppColor.errorColor, 'discount_master'),
+    DashboardCard('Doctor Master', Icons.person, AppColor.infoColor, 'doctor_master'),
   ];
 
   // Account dashboard cards
@@ -325,6 +339,18 @@ class RolePermissions {
     DashboardCard('Stock', Icons.inventory, AppColor.infoColor, 'opening_stock'),
     DashboardCard('Returns', Icons.assignment_return, AppColor.mathColor, 'sale_return'),
     DashboardCard('Reports', Icons.analytics, AppColor.errorColor, 'sale_report'),
+  ];
+
+  // Diagnostics dashboard cards
+  static const List<DashboardCard> _diagnosticsDashboardCards = [
+    DashboardCard('Test Type Master', Icons.science, AppColor.primaryColor, 'test_type_master'),
+    DashboardCard('Test Category Master', Icons.category, AppColor.successColor, 'test_category_master'),
+    DashboardCard('Test Master', Icons.medical_services, AppColor.warningColor, 'test_master'),
+    DashboardCard('Blood Purchase', Icons.local_hospital, AppColor.errorColor, 'blood_purchase'),
+    DashboardCard('Lab Material Purchase', Icons.shopping_cart, AppColor.infoColor, 'lab_material_purchase'),
+    DashboardCard('X-Ray Master', Icons.radio_button_checked, AppColor.mathColor, 'xray_master'),
+    DashboardCard('Ultrasound Master', Icons.waves, AppColor.overdueColor, 'ultrasound_master'),
+    DashboardCard('Test Booking', Icons.calendar_today, AppColor.primaryColor, 'test_booking'),
   ];
 
   // Receptionist dashboard cards

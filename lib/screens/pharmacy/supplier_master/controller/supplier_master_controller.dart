@@ -26,6 +26,8 @@ class SupplierMasterController extends BaseController {
   final RxList<SupplierData> supplierList = <SupplierData>[].obs;
   final RxList<SupplierData> filteredSupplierList = <SupplierData>[].obs;
   final RxString searchQuery = ''.obs;
+  final RxBool isEditMode = false.obs;
+  final Rx<SupplierData?> selectedSupplier = Rx<SupplierData?>(null);
 
   // Dropdown values
   final RxString selectedState = ''.obs;
@@ -220,7 +222,7 @@ class SupplierMasterController extends BaseController {
       setLoadingState(true);
       
       final supplierData = SupplierData(
-        supplierId: 0, // New supplier
+        supplierId: isEditMode.value ? selectedSupplier.value?.supplierId : 0,
         supplierName: supplierNameController.text.trim(),
         supplieEmail: null,
         address: addressController.text.trim(),
@@ -239,15 +241,28 @@ class SupplierMasterController extends BaseController {
       );
 
       print('Supplier data created: ${supplierData.toJson()}');
-      final success = await _service.saveSupplierData(supplierData);
+      bool success;
+      if (isEditMode.value) {
+        success = await _service.updateSupplierData(supplierData);
+      } else {
+        success = await _service.saveSupplierData(supplierData);
+      }
 
       if (success) {
-        showSuccessMessage(message: 'Supplier data saved successfully');
+        showSuccessMessage(
+          message: isEditMode.value 
+            ? 'Supplier data updated successfully' 
+            : 'Supplier data saved successfully'
+        );
         _clearForm();
         // Refresh the list
         await fetchSupplierData();
       } else {
-        showErrorMessage(message: 'Failed to save supplier data');
+        showErrorMessage(
+          message: isEditMode.value 
+            ? 'Failed to update supplier data' 
+            : 'Failed to save supplier data'
+        );
       }
     } catch (e) {
       showErrorMessage(message: 'An error occurred while saving');
@@ -272,6 +287,35 @@ class SupplierMasterController extends BaseController {
     selectedState.value = '';
     selectedPaymentMethod.value = '';
     selectedSupplierType.value = '';
+    isEditMode.value = false;
+    selectedSupplier.value = null;
+  }
+
+  // Edit supplier
+  void editSupplier(SupplierData supplier) {
+    selectedSupplier.value = supplier;
+    isEditMode.value = true;
+    
+    // Populate form with supplier data
+    supplierNameController.text = supplier.supplierName ?? '';
+    addressController.text = supplier.address ?? '';
+    phoneNoController.text = supplier.phoneNo ?? '';
+    pinCodeController.text = supplier.pinCode ?? '';
+    cityController.text = supplier.city ?? '';
+    openBalanceController.text = supplier.openBalance?.toString() ?? '0';
+    dateController.text = supplier.date ?? _getCurrentDate();
+    gstINController.text = supplier.gstIN ?? '';
+    accountNoController.text = supplier.accountNo ?? '';
+    ifscCodeController.text = supplier.ifscCode ?? '';
+    bankNameController.text = supplier.bankName ?? '';
+    selectedState.value = supplier.state ?? '';
+    selectedPaymentMethod.value = supplier.paymentMethod ?? '';
+    selectedSupplierType.value = supplier.supplierType ?? '';
+  }
+
+  // Cancel edit
+  void cancelEdit() {
+    _clearForm();
   }
 
   // Search supplier data

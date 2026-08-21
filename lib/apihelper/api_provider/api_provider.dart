@@ -164,7 +164,12 @@ class ApiClient extends GetConnect
       'accept': '*/*'
     };
     try {
-      Response response = await post(uri, body, headers: _mainHeader);
+      Response response = await post(
+        uri, 
+        body, 
+        headers: _mainHeader,
+        contentType: 'application/json',
+      );
 
       if (kDebugMode) {
         print('Url:${baseUrl.toString() + uri}');

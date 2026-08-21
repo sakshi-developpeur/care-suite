@@ -116,14 +116,71 @@ class ItemMasterView extends BasePage<ItemMasterController> {
   }
 
   Widget _buildSaveButton() {
-    return Center(
-      child: MyElevatedButton(
-        text: 'Save Item Master',
-        onPressed: controller.saveItemMaster,
-        backgroundColor: AppColor.successColor,
-        textColor: AppColor.surfaceColor,
-        icon: Icon(Icons.save, color: AppColor.surfaceColor, size: 20.sp),
-      ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        bool isMobile = constraints.maxWidth < 600;
+        
+        if (isMobile) {
+          return Obx(() => Column(
+            children: [
+              if (controller.isEditMode.value) ...[
+                SizedBox(
+                  width: double.infinity,
+                  child: MyElevatedButton(
+                    text: 'Cancel',
+                    onPressed: controller.cancelEdit,
+                    backgroundColor: AppColor.textSecondary,
+                    textColor: AppColor.surfaceColor,
+                    icon: Icon(Icons.cancel, color: AppColor.surfaceColor, size: 20.sp),
+                  ),
+                ),
+                Spacing.h(12.h),
+              ],
+              SizedBox(
+                width: double.infinity,
+                child: MyElevatedButton(
+                  text: controller.isEditMode.value ? 'Update Item' : 'Save Item',
+                  onPressed: controller.saveItemMaster,
+                  backgroundColor: AppColor.successColor,
+                  textColor: AppColor.surfaceColor,
+                  icon: Icon(
+                    controller.isEditMode.value ? Icons.update : Icons.save, 
+                    color: AppColor.surfaceColor, 
+                    size: 20.sp
+                  ),
+                ),
+              ),
+            ],
+          ));
+        } else {
+          return Obx(() => Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (controller.isEditMode.value) ...[
+                MyElevatedButton(
+                  text: 'Cancel',
+                  onPressed: controller.cancelEdit,
+                  backgroundColor: AppColor.textSecondary,
+                  textColor: AppColor.surfaceColor,
+                  icon: Icon(Icons.cancel, color: AppColor.surfaceColor, size: 20.sp),
+                ),
+                Spacing.w(16.w),
+              ],
+              MyElevatedButton(
+                text: controller.isEditMode.value ? 'Update Item' : 'Save Item',
+                onPressed: controller.saveItemMaster,
+                backgroundColor: AppColor.successColor,
+                textColor: AppColor.surfaceColor,
+                icon: Icon(
+                  controller.isEditMode.value ? Icons.update : Icons.save, 
+                  color: AppColor.surfaceColor, 
+                  size: 20.sp
+                ),
+              ),
+            ],
+          ));
+        }
+      },
     );
   }
 }

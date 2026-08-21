@@ -47,4 +47,28 @@ class SupplierMasterService {
       return false;
     }
   }
+
+  // Update existing supplier data
+  Future<bool> updateSupplierData(SupplierData supplierData) async {
+    try {
+      final requestBody = supplierData.toJson();
+      print('Updating supplier data: $requestBody');
+      
+      final response = await _apiRepository.putApiCall(
+        EndPoints.updateSupplierData,
+        requestBody,
+      );
+
+      print('Update response status: ${response.statusCode}');
+      print('Update response body: ${response.body}');
+
+      if (response.statusCode == 200 && response.body['status'] == 200) {
+        return true;
+      }
+      return false;
+    } catch (e) {
+      print('Error updating supplier data: $e');
+      return false;
+    }
+  }
 }

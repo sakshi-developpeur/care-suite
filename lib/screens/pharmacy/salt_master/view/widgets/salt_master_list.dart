@@ -261,6 +261,15 @@ class SaltMasterList extends StatelessWidget {
                     ),
                   ),
                 ),
+                DataColumn(
+                  label: Text(
+                    'Action',
+                    style: MyTextTheme.mediumBCB.copyWith(
+                      color: AppColor.primaryColor,
+                      fontSize: 14.sp,
+                    ),
+                  ),
+                ),
               ],
               rows: controller.filteredSaltMasterList.asMap().entries.map((entry) {
                 final index = entry.key;
@@ -309,6 +318,19 @@ class SaltMasterList extends StatelessWidget {
                             ),
                           ),
                         ],
+                      ),
+                    ),
+                    DataCell(
+                      IconButton(
+                        onPressed: () {
+                          controller.editSalt(salt);
+                        },
+                        icon: Icon(
+                          Icons.edit,
+                          color: AppColor.primaryColor,
+                          size: 20.sp,
+                        ),
+                        tooltip: 'Edit Salt',
                       ),
                     ),
                   ],
@@ -434,6 +456,19 @@ class SaltMasterList extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+          SizedBox(width: 8.w),
+          // Edit button
+          IconButton(
+            onPressed: () {
+              Get.find<SaltMasterController>().editSalt(salt);
+            },
+            icon: Icon(
+              Icons.edit,
+              color: AppColor.primaryColor,
+              size: 20.sp,
+            ),
+            tooltip: 'Edit Salt',
           ),
         ],
       ),

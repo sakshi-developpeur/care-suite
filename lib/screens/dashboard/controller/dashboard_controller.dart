@@ -110,23 +110,83 @@ class DashboardController extends BaseController {
           Get.toNamed('/pharmacy/purchase-return');
           break;
         case 'sale_invoice':
-          Get.snackbar(
-            'Info',
-            'Sale Invoice will be implemented soon',
-            snackPosition: SnackPosition.BOTTOM,
-          );
+          Get.toNamed('/pharmacy/sale-invoice');
           break;
         case 'sale_return':
-          Get.snackbar(
-            'Info',
-            'Sale Return will be implemented soon',
-            snackPosition: SnackPosition.BOTTOM,
-          );
+          Get.toNamed('/pharmacy/sale-return');
           break;
         case 'sale_report':
           Get.snackbar(
             'Info',
             'Sale Report will be implemented soon',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+          break;
+        case 'medicine_time':
+          Get.toNamed('/master/medicine-time');
+          break;
+        case 'department_master':
+          Get.toNamed('/master/department-master');
+          break;
+        case 'diagnosis_master':
+          Get.toNamed('/master/diagnosis-master');
+          break;
+        case 'discount_master':
+          Get.toNamed('/master/discount-master');
+          break;
+        case 'doctor_master':
+          Get.toNamed('/master/doctor-master');
+          break;
+        // Diagnostics features
+        case 'test_type_master':
+          Get.toNamed('/diagnostics/test-type-master');
+          break;
+        case 'test_category_master':
+          Get.snackbar(
+            'Info',
+            'Test Category Master will be implemented soon',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+          break;
+        case 'test_master':
+          Get.snackbar(
+            'Info',
+            'Test Master will be implemented soon',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+          break;
+        case 'blood_purchase':
+          Get.snackbar(
+            'Info',
+            'Blood Purchase will be implemented soon',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+          break;
+        case 'lab_material_purchase':
+          Get.snackbar(
+            'Info',
+            'Lab Material Purchase will be implemented soon',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+          break;
+        case 'xray_master':
+          Get.snackbar(
+            'Info',
+            'X-Ray Master will be implemented soon',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+          break;
+        case 'ultrasound_master':
+          Get.snackbar(
+            'Info',
+            'Ultrasound Master will be implemented soon',
+            snackPosition: SnackPosition.BOTTOM,
+          );
+          break;
+        case 'test_booking':
+          Get.snackbar(
+            'Info',
+            'Test Booking will be implemented soon',
             snackPosition: SnackPosition.BOTTOM,
           );
           break;
@@ -162,10 +222,10 @@ class DashboardController extends BaseController {
         };
       case UserRole.master:
         return {
-          'Total Patients': '1,250',
-          'Staff Members': '87',
-          'Active Beds': '145',
-          'Appointments': '234',
+          'Medicine Times': '8',
+          'Departments': '12',
+          'Diagnosis Codes': '156',
+          'Doctors': '45',
         };
       case UserRole.account:
         return {
@@ -208,6 +268,13 @@ class DashboardController extends BaseController {
           'Upcoming': '2',
           'Completed': '15',
           'Pending Reports': '1',
+        };
+      case UserRole.diagnostics:
+        return {
+          'Test Types': '25',
+          'Test Categories': '8',
+          'Tests Today': '45',
+          'Pending Reports': '12',
         };
     }
   }

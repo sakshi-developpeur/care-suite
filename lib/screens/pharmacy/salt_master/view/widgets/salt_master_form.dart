@@ -91,27 +91,41 @@ class SaltMasterForm extends StatelessWidget {
         SizedBox(height: 20.h),
         
         // Buttons
-        Row(
+        Obx(() => Row(
           children: [
-            Expanded(
-              child: MyButton(
-                title: 'Refresh',
-                onPress: controller.refreshData,
-                color: AppColor.textSecondary,
-                textColor: AppColor.surfaceColor,
+            if (controller.isEditMode.value) ...[
+              Expanded(
+                child: MyButton(
+                  title: 'Cancel',
+                  onPress: controller.cancelEdit,
+                  color: AppColor.textSecondary,
+                  textColor: AppColor.surfaceColor,
+                ),
               ),
-            ),
-            SizedBox(width: 12.w),
+              SizedBox(width: 12.w),
+            ] else ...[
+              Expanded(
+                child: MyButton(
+                  title: 'Refresh',
+                  onPress: controller.refreshData,
+                  color: AppColor.textSecondary,
+                  textColor: AppColor.surfaceColor,
+                ),
+              ),
+              SizedBox(width: 12.w),
+            ],
             Expanded(
               child: Obx(() => MyButton(
-                title: controller.isSaving.value ? 'Saving...' : 'Save',
+                title: controller.isSaving.value 
+                  ? 'Saving...' 
+                  : (controller.isEditMode.value ? 'Update' : 'Save'),
                 onPress: controller.isSaving.value ? null : controller.saveSaltMaster,
                 color: AppColor.successColor,
                 textColor: AppColor.surfaceColor,
               )),
             ),
           ],
-        ),
+        )),
       ],
     );
   }
@@ -133,24 +147,36 @@ class SaltMasterForm extends StatelessWidget {
         SizedBox(height: 20.h),
         
         // Buttons
-        Row(
+        Obx(() => Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            MyButton(
-              title: 'Refresh',
-              onPress: controller.refreshData,
-              color: AppColor.textSecondary,
-              textColor: AppColor.surfaceColor,
-            ),
-            SizedBox(width: 12.w),
+            if (controller.isEditMode.value) ...[
+              MyButton(
+                title: 'Cancel',
+                onPress: controller.cancelEdit,
+                color: AppColor.textSecondary,
+                textColor: AppColor.surfaceColor,
+              ),
+              SizedBox(width: 12.w),
+            ] else ...[
+              MyButton(
+                title: 'Refresh',
+                onPress: controller.refreshData,
+                color: AppColor.textSecondary,
+                textColor: AppColor.surfaceColor,
+              ),
+              SizedBox(width: 12.w),
+            ],
             Obx(() => MyButton(
-              title: controller.isSaving.value ? 'Saving...' : 'Save',
+              title: controller.isSaving.value 
+                ? 'Saving...' 
+                : (controller.isEditMode.value ? 'Update' : 'Save'),
               onPress: controller.isSaving.value ? null : controller.saveSaltMaster,
               color: AppColor.successColor,
               textColor: AppColor.surfaceColor,
             )),
           ],
-        ),
+        )),
       ],
     );
   }

@@ -7,6 +7,7 @@ enum UserRole {
   receptionist,
   master,
   pharmacy,
+  diagnostics,
 }
 
 extension UserRoleExtension on UserRole {
@@ -28,6 +29,8 @@ extension UserRoleExtension on UserRole {
         return 'Master';
       case UserRole.pharmacy:
         return 'Pharmacy';
+      case UserRole.diagnostics:
+        return 'Diagnostics';
     }
   }
 
@@ -49,6 +52,8 @@ extension UserRoleExtension on UserRole {
         return 'Master';
       case UserRole.pharmacy:
         return 'Pharmacy';
+      case UserRole.diagnostics:
+        return 'Diagnostics';
     }
   }
 
@@ -71,6 +76,8 @@ extension UserRoleExtension on UserRole {
         return UserRole.master;
       case 'pharmacy':
         return UserRole.pharmacy;
+      case 'diagnostics':
+        return UserRole.diagnostics;
       default:
         return UserRole.user;
     }

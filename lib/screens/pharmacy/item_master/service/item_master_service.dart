@@ -101,4 +101,21 @@ class ItemMasterService {
       return false;
     }
   }
+
+  /// Update item master data
+  Future<bool> updateItemMasterData(ItemMasterData itemMasterData) async {
+    try {
+      print('Updating item master data: ${itemMasterData.toJson()}');
+      final response = await _apiRepository.putApiCall(
+        EndPoints.updateItemMasterData,
+        itemMasterData.toJson(),
+      );
+      print('Item master update response: ${response.statusCode}');
+      print('Item master update response body: ${response.body}');
+      return response.statusCode == 200;
+    } catch (e) {
+      print('Error updating item master data: $e');
+      return false;
+    }
+  }
 }

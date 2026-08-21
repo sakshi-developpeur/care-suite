@@ -282,6 +282,15 @@ class ItemMasterList extends StatelessWidget {
                     ),
                   ),
                 ),
+                DataColumn(
+                  label: Text(
+                    'Action',
+                    style: MyTextTheme.mediumBCB.copyWith(
+                      color: AppColor.primaryColor,
+                      fontSize: 14.sp,
+                    ),
+                  ),
+                ),
               ],
               rows: controller.filteredItemMasterList.map((item) {
                 return DataRow(
@@ -332,6 +341,19 @@ class ItemMasterList extends StatelessWidget {
                           color: AppColor.textPrimary,
                           fontSize: 12.sp,
                         ),
+                      ),
+                    ),
+                    DataCell(
+                      IconButton(
+                        onPressed: () {
+                          controller.editItem(item);
+                        },
+                        icon: Icon(
+                          Icons.edit,
+                          color: AppColor.primaryColor,
+                          size: 20.sp,
+                        ),
+                        tooltip: 'Edit Item',
                       ),
                     ),
                   ],
@@ -466,6 +488,24 @@ class ItemMasterList extends StatelessWidget {
                 _buildCompactDetailRow('MRP', '₹${item.mrp?.toStringAsFixed(2) ?? '0.00'}'),
                 _buildCompactDetailRow('Rate', '₹${item.purchaseRate?.toStringAsFixed(2) ?? '0.00'}'),
                 _buildCompactDetailRow('Rack', item.rackNoString ?? ''),
+                Spacing.h(8.h),
+                // Edit button
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    IconButton(
+                      onPressed: () {
+                        controller.editItem(item);
+                      },
+                      icon: Icon(
+                        Icons.edit,
+                        color: AppColor.primaryColor,
+                        size: 20.sp,
+                      ),
+                      tooltip: 'Edit Item',
+                    ),
+                  ],
+                ),
               ],
             ),
           ),

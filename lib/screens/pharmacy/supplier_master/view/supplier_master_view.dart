@@ -483,55 +483,90 @@ class SupplierMasterView extends BasePage<SupplierMasterController> {
         bool isMobile = constraints.maxWidth < 600;
         
         if (isMobile) {
-          return Column(
+          return Obx(() => Column(
             children: [
-              SizedBox(
-                width: double.infinity,
-                child: MyElevatedButton(
-                  text: 'Refresh',
-                  onPressed: controller.refreshData,
-                  backgroundColor: AppColor.textSecondary,
-                  textColor: AppColor.surfaceColor,
-                  icon: Icon(Icons.refresh, color: AppColor.surfaceColor, size: 20.sp),
+              if (controller.isEditMode.value) ...[
+                SizedBox(
+                  width: double.infinity,
+                  child: MyElevatedButton(
+                    text: 'Cancel',
+                    onPressed: controller.cancelEdit,
+                    backgroundColor: AppColor.textSecondary,
+                    textColor: AppColor.surfaceColor,
+                    icon: Icon(Icons.cancel, color: AppColor.surfaceColor, size: 20.sp),
+                  ),
                 ),
-              ),
-              Spacing.h(12.h),
+                Spacing.h(12.h),
+              ] else ...[
+                SizedBox(
+                  width: double.infinity,
+                  child: MyElevatedButton(
+                    text: 'Refresh',
+                    onPressed: controller.refreshData,
+                    backgroundColor: AppColor.textSecondary,
+                    textColor: AppColor.surfaceColor,
+                    icon: Icon(Icons.refresh, color: AppColor.surfaceColor, size: 20.sp),
+                  ),
+                ),
+                Spacing.h(12.h),
+              ],
               SizedBox(
                 width: double.infinity,
                 child: MyElevatedButton(
-                  text: 'Save',
+                  text: controller.isEditMode.value ? 'Update' : 'Save',
                   onPressed: controller.saveSupplierData,
                   backgroundColor: AppColor.successColor,
                   textColor: AppColor.surfaceColor,
-                  icon: Icon(Icons.save, color: AppColor.surfaceColor, size: 20.sp),
+                  icon: Icon(
+                    controller.isEditMode.value ? Icons.update : Icons.save, 
+                    color: AppColor.surfaceColor, 
+                    size: 20.sp
+                  ),
                 ),
               ),
             ],
-          );
+          ));
         } else {
-          return Row(
+          return Obx(() => Row(
             children: [
-              Expanded(
-                child: MyElevatedButton(
-                  text: 'Refresh',
-                  onPressed: controller.refreshData,
-                  backgroundColor: AppColor.textSecondary,
-                  textColor: AppColor.surfaceColor,
-                  icon: Icon(Icons.refresh, color: AppColor.surfaceColor, size: 20.sp),
+              if (controller.isEditMode.value) ...[
+                Expanded(
+                  child: MyElevatedButton(
+                    text: 'Cancel',
+                    onPressed: controller.cancelEdit,
+                    backgroundColor: AppColor.textSecondary,
+                    textColor: AppColor.surfaceColor,
+                    icon: Icon(Icons.cancel, color: AppColor.surfaceColor, size: 20.sp),
+                  ),
                 ),
-              ),
-              Spacing.w(12.w),
+                Spacing.w(12.w),
+              ] else ...[
+                Expanded(
+                  child: MyElevatedButton(
+                    text: 'Refresh',
+                    onPressed: controller.refreshData,
+                    backgroundColor: AppColor.textSecondary,
+                    textColor: AppColor.surfaceColor,
+                    icon: Icon(Icons.refresh, color: AppColor.surfaceColor, size: 20.sp),
+                  ),
+                ),
+                Spacing.w(12.w),
+              ],
               Expanded(
                 child: MyElevatedButton(
-                  text: 'Save',
+                  text: controller.isEditMode.value ? 'Update' : 'Save',
                   onPressed: controller.saveSupplierData,
                   backgroundColor: AppColor.successColor,
                   textColor: AppColor.surfaceColor,
-                  icon: Icon(Icons.save, color: AppColor.surfaceColor, size: 20.sp),
+                  icon: Icon(
+                    controller.isEditMode.value ? Icons.update : Icons.save, 
+                    color: AppColor.surfaceColor, 
+                    size: 20.sp
+                  ),
                 ),
               ),
             ],
-          );
+          ));
         }
       },
     );
@@ -1020,6 +1055,24 @@ class SupplierMasterView extends BasePage<SupplierMasterController> {
             supplier.phoneNo ?? '',
             AppColor.warningColor,
           ),
+          Spacing.h(12.h),
+          // Edit button
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              IconButton(
+                onPressed: () {
+                  controller.editSupplier(supplier);
+                },
+                icon: Icon(
+                  Icons.edit,
+                  color: AppColor.primaryColor,
+                  size: 20.sp,
+                ),
+                tooltip: 'Edit Supplier',
+              ),
+            ],
+          ),
         ],
       ),
     );
@@ -1227,6 +1280,18 @@ class SupplierMasterView extends BasePage<SupplierMasterController> {
                 ),
               ],
             ),
+          ),
+          Spacing.w(16.w),
+          IconButton(
+            onPressed: () {
+              controller.editSupplier(supplier);
+            },
+            icon: Icon(
+              Icons.edit,
+              color: AppColor.primaryColor,
+              size: 20.sp,
+            ),
+            tooltip: 'Edit Supplier',
           ),
         ],
       ),

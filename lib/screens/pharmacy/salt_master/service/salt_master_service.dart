@@ -32,4 +32,21 @@ class SaltMasterService {
       throw Exception('Failed to save salt master data: $e');
     }
   }
+
+  /// Update salt master data
+  Future<SaltMasterResponse> updateSaltMasterData(Map<String, dynamic> data) async {
+    try {
+      print('Service: Updating salt master data: $data');
+      final response = await _apiRepository.putApiCall(EndPoints.updateSaltMasterData, data);
+      print('Service: Update API response body: ${response.body}');
+      print('Service: Update API response status: ${response.statusCode}');
+      
+      final result = SaltMasterResponse.fromJson(response.body);
+      print('Service: Parsed update response: ${result.status} - ${result.message}');
+      return result;
+    } catch (e) {
+      print('Service: Error in updateSaltMasterData: $e');
+      throw Exception('Failed to update salt master data: $e');
+    }
+  }
 }

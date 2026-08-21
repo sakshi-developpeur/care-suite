@@ -227,6 +227,8 @@ class RoleBasedDrawer extends StatelessWidget {
         return Icons.desk;
       case UserRole.user:
         return Icons.person;
+      case UserRole.diagnostics:
+        return Icons.science;
     }
   }
 }

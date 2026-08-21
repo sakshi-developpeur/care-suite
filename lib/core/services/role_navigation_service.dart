@@ -30,6 +30,8 @@ class RoleNavigationService {
         return _storeNavigationItems;
       case UserRole.pharmacy:
         return _pharmacyNavigationItems;
+      case UserRole.diagnostics:
+        return _diagnosticsNavigationItems;
       case UserRole.receptionist:
         return _receptionistNavigationItems;
       case UserRole.user:
@@ -51,6 +53,8 @@ class RoleNavigationService {
         return _storeDrawerItems;
       case UserRole.pharmacy:
         return _pharmacyDrawerItems;
+      case UserRole.diagnostics:
+        return _diagnosticsDrawerItems;
       case UserRole.receptionist:
         return _receptionistDrawerItems;
       case UserRole.user:
@@ -114,6 +118,22 @@ class RoleNavigationService {
     NavigationItem('Sale Invoice', Icons.point_of_sale, '/pharmacy/sale-invoice'),
     NavigationItem('Sale Return', Icons.assignment_return_outlined, '/pharmacy/sale-return'),
     NavigationItem('Sale Report', Icons.analytics, '/pharmacy/sale-report'),
+  ];
+
+  // Diagnostics navigation items
+  static const List<NavigationItem> _diagnosticsNavigationItems = [
+    NavigationItem('Dashboard', Icons.dashboard, '/diagnostics_dashboard'),
+    NavigationItem('Test Type Master', Icons.science, '/diagnostics/test-type-master'),
+    NavigationItem('Test Category Master', Icons.category, '/diagnostics/test-category-master'),
+    NavigationItem('Test Master', Icons.medical_services, '/diagnostics/test-master'),
+    NavigationItem('Blood Purchase', Icons.local_hospital, '/diagnostics/blood-purchase'),
+    NavigationItem('Lab Material Purchase', Icons.shopping_cart, '/diagnostics/lab-material-purchase'),
+    NavigationItem('X-Ray Master', Icons.radio_button_checked, '/diagnostics/xray-master'),
+    NavigationItem('Ultrasound Master', Icons.waves, '/diagnostics/ultrasound-master'),
+    NavigationItem('Sub Test Master', Icons.science, '/diagnostics/sub-test-master'),
+    NavigationItem('Test Booking', Icons.calendar_today, '/diagnostics/test-booking'),
+    NavigationItem('Blood Sugar Strip Purchase', Icons.trending_up, '/diagnostics/blood-sugar-strip-purchase'),
+    NavigationItem('Material Purchase', Icons.trending_up, '/diagnostics/material-purchase'),
   ];
 
   // Receptionist navigation items
@@ -180,35 +200,84 @@ class RoleNavigationService {
       '/master_dashboard',
       AppColor.primaryColor,
     ),
+    // Master Data Section
     DrawerMenuItem(
-      'Patient Management',
-      Icons.people,
-      '/patients',
-      AppColor.successColor,
+      'Medicine Time',
+      Icons.access_time,
+      AppRoutes.medicineTime,
+      AppColor.primaryColor,
     ),
     DrawerMenuItem(
-      'Staff Management',
-      Icons.group,
-      '/staff',
-      AppColor.warningColor,
+      'Department Master',
+      Icons.business,
+      AppRoutes.departmentMaster,
+      AppColor.primaryColor,
     ),
     DrawerMenuItem(
-      'Appointment Management',
-      Icons.calendar_today,
-      '/appointments',
-      AppColor.infoColor,
+      'Doctor Master',
+      Icons.medical_services,
+      AppRoutes.doctorMaster,
+      AppColor.primaryColor,
     ),
     DrawerMenuItem(
-      'Medical Records',
-      Icons.folder_shared,
-      '/medical_records',
-      AppColor.mathColor,
+      'Service Type Master',
+      Icons.category,
+      AppRoutes.serviceTypeMaster,
+      AppColor.primaryColor,
     ),
     DrawerMenuItem(
-      'Inventory Management',
-      Icons.inventory,
-      '/inventory',
-      AppColor.errorColor,
+      'Service Master',
+      Icons.room_service,
+      AppRoutes.serviceMaster,
+      AppColor.primaryColor,
+    ),
+    DrawerMenuItem(
+      'Room Type Master',
+      Icons.meeting_room,
+      AppRoutes.roomTypeMaster,
+      AppColor.primaryColor,
+    ),
+    DrawerMenuItem(
+      'Room Master',
+      Icons.room,
+      AppRoutes.roomMaster,
+      AppColor.primaryColor,
+    ),
+    DrawerMenuItem(
+      'Shift Master',
+      Icons.schedule,
+      AppRoutes.shiftMaster,
+      AppColor.primaryColor,
+    ),
+    DrawerMenuItem(
+      'Diagnosis Master',
+      Icons.medical_information,
+      AppRoutes.diagnosisMaster,
+      AppColor.primaryColor,
+    ),
+    DrawerMenuItem(
+      'Discount Master',
+      Icons.money_off,
+      AppRoutes.discountMaster,
+      AppColor.primaryColor,
+    ),
+    DrawerMenuItem(
+      'Tax Master',
+      Icons.account_balance,
+      AppRoutes.taxMaster,
+      AppColor.primaryColor,
+    ),
+    DrawerMenuItem(
+      'Insurance Master',
+      Icons.security,
+      AppRoutes.insuranceMaster,
+      AppColor.primaryColor,
+    ),
+    DrawerMenuItem(
+      'Ambulance Master',
+      Icons.local_hospital,
+      AppRoutes.ambulanceMaster,
+      AppColor.primaryColor,
     ),
   ];
 
@@ -346,6 +415,22 @@ class RoleNavigationService {
     DrawerMenuItem('Sale Invoice', Icons.point_of_sale, '/pharmacy/sale-invoice', AppColor.infoColor),
     DrawerMenuItem('Sale Return', Icons.assignment_return_outlined, '/pharmacy/sale-return', AppColor.mathColor),
     DrawerMenuItem('Sale Report', Icons.analytics, '/pharmacy/sale-report', AppColor.errorColor),
+  ];
+
+  // Diagnostics drawer items
+  static const List<DrawerMenuItem> _diagnosticsDrawerItems = [
+    DrawerMenuItem('Dashboard', Icons.dashboard, '/diagnostics_dashboard', AppColor.primaryColor),
+    DrawerMenuItem('Test Type Master', Icons.science, '/diagnostics/test-type-master', AppColor.primaryColor),
+    DrawerMenuItem('Test Category Master', Icons.category, '/diagnostics/test-category-master', AppColor.successColor),
+    DrawerMenuItem('Test Master', Icons.medical_services, '/diagnostics/test-master', AppColor.warningColor),
+    DrawerMenuItem('Blood Purchase', Icons.local_hospital, '/diagnostics/blood-purchase', AppColor.errorColor),
+    DrawerMenuItem('Lab Material Purchase', Icons.shopping_cart, '/diagnostics/lab-material-purchase', AppColor.infoColor),
+    DrawerMenuItem('X-Ray Master', Icons.radio_button_checked, '/diagnostics/xray-master', AppColor.mathColor),
+    DrawerMenuItem('Ultrasound Master', Icons.waves, '/diagnostics/ultrasound-master', AppColor.overdueColor),
+    DrawerMenuItem('Sub Test Master', Icons.science, '/diagnostics/sub-test-master', AppColor.primaryColor),
+    DrawerMenuItem('Test Booking', Icons.calendar_today, '/diagnostics/test-booking', AppColor.successColor),
+    DrawerMenuItem('Blood Sugar Strip Purchase', Icons.trending_up, '/diagnostics/blood-sugar-strip-purchase', AppColor.warningColor),
+    DrawerMenuItem('Material Purchase', Icons.trending_up, '/diagnostics/material-purchase', AppColor.infoColor),
   ];
 
   // Receptionist drawer items
